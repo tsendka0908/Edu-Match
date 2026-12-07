@@ -39,5 +39,18 @@ Production build шалгах:
 ```bash
 npm run typecheck
 npm run build
-npm run start
 ```
+
+## GitHub Pages
+
+`main` branch руу push хийхэд `.github/workflows/deploy-pages.yml` workflow
+Next.js-ийг static export болгон build хийгээд GitHub Pages-д автоматаар
+нийтэлнэ. `NEXT_PUBLIC_BASE_PATH=/Edu-Match` нь project Pages URL-д шаардлагатай.
+
+GitHub repository-ийн **Settings → Pages → Build and deployment → Source** дээр
+**GitHub Actions**-ийг сонгосон эсэхийг шалгана. Амжилттай deploy болсны дараа
+сайт `https://tsendka0908.github.io/Edu-Match/` хаяг дээр нээгдэнэ.
+
+GitHub Pages нь static hosting тул Next.js-ийн динамик server/API runtime ажиллахгүй.
+`/api/health.json` нь build үед гардаг static JSON; Supabase-ийн сервер үйлдэлд
+тусдаа Node.js runtime/server deployment шаардлагатай.
