@@ -1662,3 +1662,532 @@ footer {
     color-scheme: dark;
   }
 }
+
+:root {
+  color-scheme: dark;
+  --surface: #34483e;
+  --surface-raised: #40564a;
+  --line: #ffffff20;
+  --muted: #d1d0c6;
+  --lavender: #c47b5d;
+  --mint: #c47b5d;
+  --rose: #c47b5d;
+  --rose-dark: #a45f46;
+  --ink: #f5ecd9;
+  --ink-soft: #dfd6c4;
+  --sage: #34483e;
+  --sage-light: #40564a;
+  --sand: #f3ead8;
+  --sand-deep: #e8dcc5;
+  --terracotta: #bd7658;
+  --terracotta-dark: #96583f;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 82% 4%, #bd76581a 0, transparent 34rem),
+    radial-gradient(ellipse at 14% 44%, #64756544 0, transparent 30rem),
+    var(--sage);
+  color: var(--sand);
+}
+
+.ambient-one {
+  background: #bd7658;
+  opacity: .09;
+}
+
+.ambient-two {
+  background: #8d967d;
+  opacity: .12;
+}
+
+.menu-toggle {
+  color: var(--sand);
+}
+
+.brand-mark,
+.about-mark {
+  background: linear-gradient(135deg, #d29370, #b66f51);
+  color: #fff8e9;
+}
+
+.brand > span:last-child,
+.nav-cta span,
+.text-link span,
+.card-bottom span:last-child,
+.tiny-star {
+  color: #d99a76;
+}
+
+.topbar {
+  border-bottom-color: #f3ead826;
+}
+
+.topbar nav {
+  color: #d5d7cb;
+}
+
+.topbar nav a:hover,
+.text-link:hover {
+  color: var(--sand);
+}
+
+.nav-cta {
+  border-color: #bd765875;
+  background: #ffffff08;
+  color: var(--sand);
+}
+
+.hero h1,
+.section-heading h2,
+.about-section h2,
+.quiz-banner h2 {
+  color: var(--sand);
+}
+
+.gradient-text {
+  background-image: linear-gradient(100deg, #e1b58b 5%, #c77b5d 55%, #f0d7b4 100%);
+}
+
+.eyebrow,
+.sparkle {
+  color: #e0a17b;
+}
+
+.pulse {
+  background: #d08a68;
+  box-shadow: 0 0 12px #bd765866;
+}
+
+.hero-description,
+.section-heading > p,
+.about-section p,
+.quiz-banner p {
+  color: #d6d7cd;
+}
+
+.primary-btn {
+  background: linear-gradient(110deg, #d08a68, #b96f51);
+  color: #fff8e9;
+  box-shadow: 0 9px 26px #bd76582b;
+}
+
+.primary-btn:hover {
+  box-shadow: 0 13px 32px #bd765840;
+}
+
+.avatar-stack i {
+  border-color: var(--sage);
+  background: #536656;
+  color: #f0d7b4;
+}
+
+.avatar-stack i:nth-child(2) {
+  background: #637363;
+  color: #f5ecd9;
+}
+
+.avatar-stack i:nth-child(3) {
+  background: #765d4e;
+  color: #f0d7b4;
+}
+
+.hero-proof {
+  color: #c2c8bc;
+}
+
+.hero-proof b {
+  color: var(--sand);
+}
+
+.orbit {
+  border-color: #f3ead81b;
+}
+
+.profile-card {
+  border-color: #f3ead82b;
+  background: linear-gradient(145deg, #40564a, #2d4038 75%);
+  box-shadow: 0 35px 80px #17231d77;
+}
+
+.hero-visual:hover .profile-card {
+  box-shadow: 0 42px 95px #17231d88, 0 0 55px #bd765820;
+}
+
+.card-top,
+.card-bottom {
+  color: #d0d2c8;
+}
+
+.planet {
+  background: radial-gradient(circle at 35% 30%, #f3dfb8, #d08a68 34%, #a7654e 62%, #40564a 78%);
+  box-shadow: 0 0 40px #bd765844, inset -15px -13px 25px #34463d;
+}
+
+.planet-dot {
+  background: #d08a68;
+  box-shadow: 0 0 12px #bd765866;
+}
+
+.dot-two {
+  background: #f0dfc0;
+}
+
+.profile-card h3 em {
+  color: #e0a17b;
+}
+
+.mini-progress {
+  background: #ffffff27;
+}
+
+.mini-progress span {
+  background: linear-gradient(90deg, #d08a68, #e0b787);
+}
+
+.star-two {
+  color: #e1bd91;
+}
+
+.floating-tag {
+  border-color: #f3ead82b;
+  background: #40564a;
+  box-shadow: 0 12px 35px #17231d55;
+}
+
+.floating-tag small {
+  color: #d1d0c6;
+}
+
+.purple,
+.lavender,
+.tech,
+.art {
+  background: #4a594d;
+  color: #edc69f;
+}
+
+.orange,
+.peach,
+.health {
+  background: #685548;
+  color: #efc3a0;
+}
+
+.mint,
+.build {
+  background: #4d6254;
+  color: #e7dfc7;
+}
+
+.stats-strip,
+.resource-tabs {
+  border-color: #f3ead827;
+}
+
+.stats-strip strong,
+.career-type,
+.career-footer,
+.career-footer b {
+  color: #dda17a;
+}
+
+.stats-strip span,
+.stats-strip p {
+  color: #d1d0c6;
+}
+
+.step-card,
+.career-card,
+.resource-panel {
+  border-color: #f3ead822;
+  background: linear-gradient(145deg, #3c5145, #30443b);
+  box-shadow: 0 16px 50px #17231d20;
+}
+
+.step-card:hover,
+.career-card:hover {
+  border-color: #bd765888;
+}
+
+.step-card.featured {
+  border-color: #bd765866;
+  background: linear-gradient(145deg, #4b594b, #354a40);
+}
+
+.step-card h3,
+.career-card h3,
+.resource-intro h3,
+.scholarship-card h4 {
+  color: var(--sand);
+}
+
+.step-card p,
+.career-card p,
+.resource-intro p,
+.resource-label,
+.scholarship-note,
+.program-card p,
+.scholarship-card p {
+  color: #d1d0c6;
+}
+
+.step-number,
+.step-arrow {
+  color: #c8c9bd;
+}
+
+.quiz-banner {
+  border-color: #bd765855;
+  background:
+    radial-gradient(circle at 82% 20%, #bd76581d, transparent 18rem),
+    linear-gradient(110deg, #40564a, #34483e);
+}
+
+.banner-orb {
+  color: #f3ead80d;
+}
+
+.light-btn {
+  border: 1px solid #f0dfc0;
+  background: var(--sand);
+  color: #34483e;
+}
+
+.resource-tab {
+  border-color: #f3ead824;
+  background: #ffffff08;
+  color: #d5d7cb;
+}
+
+.resource-tab.active {
+  border-color: #bd765899;
+  background: #bd765824;
+  color: #f0d7b4;
+}
+
+.skill-row label {
+  color: var(--sand);
+}
+
+.skill-row label b,
+.scholarship-icon,
+.program-card a {
+  color: #e0a17b;
+}
+
+.skill-row input {
+  accent-color: var(--terracotta);
+}
+
+.skill-result,
+.scholarship-card,
+.program-card {
+  border-color: #f3ead822;
+  background: #2d4038;
+  color: #d5d7cb;
+}
+
+.resource-filter input,
+.resource-filter select {
+  border-color: #f3ead831;
+  background: #2d4038;
+  color: var(--sand);
+}
+
+.resource-filter input::placeholder,
+.program-card small,
+.scholarship-card small {
+  color: #c2c8bc;
+}
+
+.resource-label,
+.program-card .program-tag {
+  color: #e2b08b;
+}
+
+.scholarship-note {
+  border-color: #bd765855;
+  background: #bd765814;
+}
+
+.scholarship-note b {
+  color: #f0d7b4;
+}
+
+footer {
+  border-top-color: #f3ead827;
+  color: #d1d0c6;
+}
+
+.quiz-overlay {
+  background: #1c2a22d1;
+}
+
+.quiz-modal {
+  border-color: #e4d8c2;
+  background:
+    radial-gradient(ellipse at 100% 0, #bd76581f, transparent 22rem),
+    linear-gradient(145deg, #faf3e4, #eee4d0 75%);
+  box-shadow: 0 35px 100px #17231d66, inset 0 1px #ffffffcc;
+}
+
+.quiz-kicker,
+.quiz-section,
+.result-rank,
+.result-label {
+  color: #805c43;
+}
+
+.quiz-kicker span,
+.quiz-meta i {
+  color: #a59a85;
+}
+
+.quiz-exit {
+  color: #686a62;
+}
+
+.quiz-exit:hover,
+.quiz-modal #quizContent > h2,
+.result-card h3 {
+  color: #34483e;
+}
+
+.quiz-exit span {
+  color: var(--terracotta-dark);
+}
+
+.quiz-progress {
+  background: #34483e20;
+}
+
+.quiz-progress span,
+.result-meter span {
+  background: linear-gradient(90deg, #8b7550, #c47b5d);
+  box-shadow: 0 0 12px #bd765844;
+}
+
+.quiz-meta,
+.quiz-sub {
+  color: #686a62;
+}
+
+.quiz-section {
+  border-color: #bd765855;
+  background: #bd76581c;
+}
+
+.answer {
+  border-color: #d8cdb8;
+  background: linear-gradient(110deg, #fffaf0, #f3ead8);
+  color: #35473e;
+}
+
+.answer:hover {
+  border-color: #bd7655;
+  background: #f1e2cf;
+}
+
+.answer.selected {
+  border-color: #b66f51;
+  background: linear-gradient(105deg, #eadbc5, #f3e5d2);
+  box-shadow: inset 0 0 0 1px #bd765530, 0 6px 22px #34483e12;
+  color: #34483e;
+}
+
+.answer-marker {
+  border-color: #d2c6af;
+  color: #686a62;
+}
+
+.answer.selected .answer-marker {
+  border-color: #bd765588;
+  background: #faf3e4;
+  color: #805c43;
+}
+
+.answer-check {
+  border-color: #cec3b0;
+}
+
+.answer.selected .answer-check {
+  border-color: #b66f51;
+  background: #b66f51;
+  color: #fff7e8;
+}
+
+.quiz-controls {
+  border-top-color: #d8cdb8;
+}
+
+.quiz-time,
+.result-directions-label span {
+  color: #78766d;
+}
+
+.quiz-back {
+  border-color: #d2c6af;
+  background: #faf3e4;
+  color: #505d53;
+}
+
+.result-complete {
+  color: #805c43;
+}
+
+.result-complete span {
+  background: #bd76582b;
+}
+
+.signal-chip {
+  border-color: #bd765566;
+  background: #bd765820;
+  color: #754d3b;
+}
+
+.result-card {
+  border-color: #d8cdb8;
+  background: #fffaf0aa;
+}
+
+.result-card-primary {
+  border-color: #bd765599;
+  background: linear-gradient(120deg, #ebddc8, #f8f0df);
+}
+
+.result-score,
+.result-card > p,
+.result-detail span {
+  color: #62685f;
+}
+
+.result-meter {
+  background: #34483e20;
+}
+
+.result-detail b {
+  color: #35473e;
+}
+
+.result-note {
+  border-left-color: #b66f51;
+  background: #bd765820;
+  color: #5f6259;
+}
+
+.result-note b {
+  color: #754d3b;
+}
+
+.result-actions .secondary-btn {
+  border-color: #d2c6af;
+  background: #faf3e4;
+  color: #505d53;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: dark;
+  }
+}
