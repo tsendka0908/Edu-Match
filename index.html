@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="polish.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -18,8 +19,8 @@
       <a href="#resources">Их сургууль & тэтгэлэг</a>
       <a href="#about">Бидний тухай</a>
     </nav>
-    <button class="nav-cta" onclick="startQuiz()">Тест эхлүүлэх <span>↗</span></button>
-    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <button class="nav-cta" onclick="startQuiz()">Өөрийгөө таних тест <span>↗</span></button>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Цэс нээх">☰</button>
   </header>
 
   <main>
@@ -27,12 +28,12 @@
       <div class="hero-copy">
         <div class="eyebrow"><span class="pulse"></span> YOUR FUTURE STARTS HERE</div>
         <h1>Ирээдүйгээ<br> <span class="gradient-text">өөрөө нээ.</span></h1>
-        <p class="hero-description">Чи юунд дуртай, юуг сайн хийдэг вэ? Өөрийгөө таньж, өөрт тохирох мэргэжлийн чиглэлээ олоорой.</p>
+        <p class="hero-description">Чи юунд дуртай, юуг сайн хийдэг вэ? Сонирхол, чадвар, ажлын хэв маягаа таньж, өөрт ойр мэргэжлийн чиглэлүүдээ судлаарай.</p>
         <div class="hero-actions">
           <button class="primary-btn" onclick="startQuiz()">Өөрийгөө таних тест <span>→</span></button>
           <a class="text-link" href="#how">Дэлгэрэнгүй үзэх <span>↓</span></a>
         </div>
-        <div class="hero-proof"><div class="avatar-stack"><i>✦</i><i>◈</i><i>●</i></div><span><b>Өөрийгөө танихаас</b> бүх зүйл эхэлнэ</span></div>
+        <div class="hero-proof"><div class="avatar-stack"><i>✦</i><i>◈</i><i>●</i></div><span><b>16 асуулт · 4–5 минут</b><br>Зөв, буруу хариулт байхгүй</span></div>
       </div>
       <div class="hero-visual">
         <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
@@ -53,7 +54,7 @@
       <div><strong>01</strong><span>Өөрийгөө тань</span></div>
       <div><strong>02</strong><span>Чиглэлээ олоорой</span></div>
       <div><strong>03</strong><span>Ирээдүйгээ төлөвлө</span></div>
-      <p>Том мөрөөдөл жижиг алхмаас эхэлдэг.</p>
+      <p>Зөв хариулт хайх биш — өөрийнхөө тухай ажигла.</p>
     </section>
 
     <section class="how-section section" id="how">
@@ -66,7 +67,7 @@
     </section>
 
     <section class="quiz-banner">
-      <div><div class="eyebrow">LET'S FIND YOUR PATH</div><h2>Чиний дараагийн<br>алхам юу вэ?</h2><p>8 асуулт. Олон боломж. Нэг шинэ эхлэл.</p></div>
+      <div><div class="eyebrow">LET'S FIND YOUR PATH</div><h2>Чиний дараагийн<br>алхам юу вэ?</h2><p>16 асуулт · Сонирхол, чадвар, ажлын хэв маягийн тойм.</p></div>
       <button class="primary-btn light-btn" onclick="startQuiz()">Тестээ эхлүүлэх <span>→</span></button>
       <div class="banner-orb">✳</div>
     </section>
@@ -128,8 +129,8 @@
   <footer><a class="brand" href="#"><span class="brand-mark">E</span> edu<span>match</span></a><p>Өөрийгөө ол. Ирээдүйгээ бүтээ. · Сонирхол, чадвар, боломж.</p><span>© 2026 EduMatch</span></footer>
 
   <div class="quiz-overlay" id="quizOverlay">
-    <div class="quiz-modal">
-      <button class="close-quiz" onclick="closeQuiz()">×</button>
+    <div class="quiz-modal" role="dialog" aria-modal="true" aria-label="Өөрийгөө таних тест">
+      <button class="close-quiz" onclick="closeQuiz()" aria-label="Тестийг хаах">×</button>
       <div id="quizContent"></div>
     </div>
   </div>

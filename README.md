@@ -1,7 +1,8 @@
 # EduMatch
 
 EduMatch-ийн demo-г Next.js + React-ийн app бүтэц рүү оруулж, Supabase-тай
-холбох үндсэн тохиргоог бэлдсэн.
+холбох үндсэн тохиргоог бэлдсэн. Өөрийгөө таних тест нь сонирхол, чадвар,
+ажлын хэв маяг, үнэт зүйлсийг хамарсан 16 асуулттай.
 
 ## Шаардлага
 
@@ -20,9 +21,9 @@ npm run dev
 `.env.local` файлд Supabase project-ийн URL болон anon key-г оруулна. `service_role`
 key-г frontend-д эсвэл `NEXT_PUBLIC_` нэртэй хувьсагчид хэзээ ч бүү хий.
 
-Хөгжүүлэлтийн сервер `http://localhost:3000` хаяг дээр ажиллана. Серверийн
-төлөв болон Supabase тохиргоог `http://localhost:3000/api/health` хаягаар шалгаж
-болно. Supabase тохируулаагүй үед demo ажиллах боловч API төлөвт
+Хөгжүүлэлтийн сервер `http://localhost:3000` хаяг дээр ажиллана. Build үед
+үүсэх health мэдээллийг `http://localhost:3000/api/health.json` хаягаар шалгаж
+болно. Supabase тохируулаагүй үед demo ажиллах боловч health мэдээлэлд
 `"supabase": "not_configured"` гэж харагдана.
 
 ## Бүтцийн зураглал
@@ -30,7 +31,7 @@ key-г frontend-д эсвэл `NEXT_PUBLIC_` нэртэй хувьсагчид �
 ```text
 public/demo/             Одоогийн HTML/CSS/JS demo, эх загвараар нь хадгалсан
 src/app/                 Next.js App Router, React нүүр хуудас ба API
-src/app/api/health/       Серверийн health endpoint
+src/app/api/health.json/  Build үед үүсэх статик health мэдээлэл
 src/lib/supabase/         Supabase сервер клиент
 ```
 

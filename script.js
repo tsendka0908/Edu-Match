@@ -1,70 +1,118 @@
-// EduMatch-ийн асуулт, хариулт болон мэргэжлийн онооны систем
+// Сонирхол, чадвар, ажлын хэв маягийг хамарсан өөрийгөө таних асуултууд.
 const questions = [
-  {q:"Чөлөөт цагаараа юу хийх хамгийн дуртай вэ?",a:[
-    ["Компьютер дээр юм туршиж, шинэ зүйл бүтээх","tech"],
-    ["Зураг зурах, дизайн хийх, хөгжим бүтээх","creative"],
-    ["Хүмүүст туслах, ярилцах","social"],
-    ["Байгаль, амьтан, хүний биеийг судлах","science"]
+  {group:"СОНИРХОЛ",q:"Чөлөөт цагаараа аль ажлыг өөрийн хүсэлтээр эхлүүлэх вэ?",a:[
+    {text:"Апп, тоглоом эсвэл дижитал зүйл туршиж хийх",direction:"tech",signal:"Асуудал шийдэх"},
+    {text:"Зураг, бичлэг, хөгжим зэрэг бүтээл хийх",direction:"creative",signal:"Бүтээлч сэтгэлгээ"},
+    {text:"Хэн нэгэнд хичээл заах, туслах",direction:"social",signal:"Бусдыг дэмжих"},
+    {text:"Байгаль эсвэл амьд биетийг ажиглаж судлах",direction:"science",signal:"Судлах сонирхол"}
   ]},
-  {q:"Сургууль дээр ямар даалгавар чамд илүү сонирхолтой вэ?",a:[
-    ["Математик, логик бодлого бодох","tech"],
-    ["Постер, видео, бүтээл хийх","creative"],
-    ["Багаар ажиллаж, санаагаа танилцуулах","business"],
-    ["Туршилт хийж, учрыг нь олох","science"]
+  {group:"СОНИРХОЛ",q:"Аль сэдвээр удаан ярьсан ч уйдахгүй вэ?",a:[
+    {text:"Технологи, программ, хиймэл оюун ухаан",direction:"tech",signal:"Технологийн сонирхол"},
+    {text:"Дизайн, кино, хөгжим, контент",direction:"creative",signal:"Дүрслэн сэтгэх"},
+    {text:"Хүмүүс, сэтгэл зүй, боловсрол",direction:"social",signal:"Хүнийг ойлгох"},
+    {text:"Шинжлэх ухаан, эрүүл мэнд, байгаль",direction:"science",signal:"Судлах сонирхол"}
   ]},
-  {q:"Чи ямар асуудлыг шийдэх дуртай вэ?",a:[
-    ["Технологийн алдаа, төвөгтэй асуудал","tech"],
-    ["Хүмүүст ойлгомжтой, гоё зүйл бүтээх","creative"],
-    ["Хэн нэгний асуудлыг сонсож туслах","social"],
-    ["Бодит зүйл зохион бүтээж, сайжруулах","engineering"]
+  {group:"СОНИРХОЛ",q:"Ямар төсөлд оролцох боломж гарвал хамгийн түрүүнд сонгох вэ?",a:[
+    {text:"Вэбсайт эсвэл аппын ажиллагааг шийдэх",direction:"tech",signal:"Дижитал сэтгэлгээ"},
+    {text:"Брэндийн өнгө төрх, постер зохиох",direction:"creative",signal:"Бүтээлч сэтгэлгээ"},
+    {text:"Сурагчдад зориулсан туслах хөтөлбөр зохион байгуулах",direction:"social",signal:"Бусдад нөлөөлөх"},
+    {text:"Туршилт хийж, үр дүнг нь тайлбарлах",direction:"science",signal:"Нягт нямбай байдал"}
   ]},
-  {q:"Ирээдүйн ажлын орчноо төсөөлбөл?",a:[
-    ["Компьютер, технологитой орчин","tech"],
-    ["Урлан, студи эсвэл бүтээлч орчин","creative"],
-    ["Хүмүүстэй байнга харилцдаг орчин","social"],
-    ["Лаборатори, үйлдвэр эсвэл судалгааны орчин","science"]
+  {group:"ЧАДВАР",q:"Бусад хүмүүс чамаас ихэвчлэн юунд тусламж хүсдэг вэ?",a:[
+    {text:"Алдаа олох, учрыг нь тайлбарлах",direction:"tech",signal:"Асуудал шийдэх"},
+    {text:"Санааг гоё, ойлгомжтой хэлбэрт оруулах",direction:"creative",signal:"Харилцааны дизайн"},
+    {text:"Сонсож ойлгох, эвлэрүүлж зохицуулах",direction:"social",signal:"Эмпати"},
+    {text:"Баримт цуглуулж, дүгнэлт хийх",direction:"science",signal:"Шинжилгээ хийх"}
   ]},
-  {q:"Чиний хамгийн хүчтэй тал аль нь вэ?",a:[
-    ["Логик сэтгэлгээ, асуудал шийдэх","tech"],
-    ["Төсөөлөл, шинэ санаа гаргах","creative"],
-    ["Харилцаа, бусдыг ойлгох","social"],
-    ["Ажиглах, дүн шинжилгээ хийх","science"]
+  {group:"ЧАДВАР",q:"Багаар ажиллахад чи ямар үүрэгт хамгийн тухтай вэ?",a:[
+    {text:"Төлөвлөгөө гаргаж, ажлыг системчлэх",direction:"tech",signal:"Системтэй сэтгэлгээ"},
+    {text:"Шинэ санаа гаргаж, хувилбар бүтээх",direction:"creative",signal:"Санаачилгатай байх"},
+    {text:"Багийнхныг сонсож, хамтын ажиллагааг дэмжих",direction:"social",signal:"Хамтран ажиллах"},
+    {text:"Мэдээллийг нягталж, чанарыг шалгах",direction:"science",signal:"Нягт нямбай байдал"}
   ]},
-  {q:"Ямар үр дүн гаргавал чи хамгийн их бахархах вэ?",a:[
-    ["Олон хүний ашиглах апп эсвэл систем бүтээх","tech"],
-    ["Хүмүүст нөлөөлөх бүтээл хийх","creative"],
-    ["Хэн нэгний амьдралд эерэг өөрчлөлт оруулах","social"],
-    ["Шинэ нээлт эсвэл бодит шийдэл гаргах","engineering"]
+  {group:"ЧАДВАР",q:"Шинэ, төвөгтэй даалгавартай тулгарахад эхлээд яадаг вэ?",a:[
+    {text:"Хэсэг болгон задалж, логик дараалал олдог",direction:"tech",signal:"Аналитик сэтгэлгээ"},
+    {text:"Өөр өөр санаа, боломжит шийдлийг зурдаг",direction:"creative",signal:"Бүтээлч сэтгэлгээ"},
+    {text:"Холбогдох хүмүүсээс асууж, хамт шийддэг",direction:"social",signal:"Харилцааны чадвар"},
+    {text:"Эх сурвалж уншиж, баримтаар шалгадаг",direction:"science",signal:"Судалгааны чадвар"}
   ]},
-  {q:"Чи юуг илүү их сурахыг хүсдэг вэ?",a:[
-    ["Программчлал, хиймэл оюун ухаан","tech"],
-    ["Урлаг, дизайн, медиа","creative"],
-    ["Сэтгэл судлал, боловсрол","social"],
-    ["Биологи, физик, инженерчлэл","science"]
+  {group:"ЧАДВАР",q:"Чи ямар төрлийн ахиц гаргасандаа илүү бахархдаг вэ?",a:[
+    {text:"Өмнө нь ажилладаггүй байсан зүйл ажиллах",direction:"engineering",signal:"Тууштай байдал"},
+    {text:"Санаа минь бодит, онцгой бүтээл болох",direction:"creative",signal:"Өөрийгөө илэрхийлэх"},
+    {text:"Бусдын оролцоотой зорилго биелэх",direction:"business",signal:"Зохион байгуулах"},
+    {text:"Асуултын хариуг баримтаар олж тогтоох",direction:"science",signal:"Судалгааны чадвар"}
   ]},
-  {q:"Багаар ажиллах үед чи ихэвчлэн ямар үүрэгтэй байдаг вэ?",a:[
-    ["Шийдэл, төлөвлөгөө гаргадаг","tech"],
-    ["Шинэ санаа, дүр төрх гаргадаг","creative"],
-    ["Бусдыг нэгтгэж, зохицуулдаг","business"],
-    ["Нарийн шалгаж, туршиж үздэг","science"]
+  {group:"АЖЛЫН ХЭВ МАЯГ",q:"Ажлаа хийхдээ аль орчин чамд илүү тохирох бол?",a:[
+    {text:"Төвлөрч сууж, технологийн асуудал шийдэх",direction:"tech",signal:"Бие даан төвлөрөх"},
+    {text:"Уян хатан орчинд санаагаа туршиж бүтээх",direction:"creative",signal:"Эрх чөлөөтэй бүтээх"},
+    {text:"Хүмүүстэй нүүр тулан харилцаж ажиллах",direction:"social",signal:"Хүмүүстэй ажиллах"},
+    {text:"Лаборатори, талбар, бодит орчинд судлах",direction:"engineering",signal:"Практик ажил"}
+  ]},
+  {group:"АЖЛЫН ХЭВ МАЯГ",q:"Даалгаврыг хэрхэн хийх нь чамд илүү таатай вэ?",a:[
+    {text:"Тодорхой зорилготой, бие дааж гүнзгийрүүлэх",direction:"tech",signal:"Бие даан төвлөрөх"},
+    {text:"Олон хувилбар гаргаж, өөрийн аргаар шийдэх",direction:"creative",signal:"Уян хатан сэтгэлгээ"},
+    {text:"Бусадтай ярилцаж, хамтран шийдэх",direction:"social",signal:"Багаар ажиллах"},
+    {text:"Алхам алхмаар туршиж, үр дүнг хэмжих",direction:"engineering",signal:"Практик ажил"}
+  ]},
+  {group:"АЖЛЫН ХЭВ МАЯГ",q:"Шийдвэр гаргахдаа юунд илүү түшиглэдэг вэ?",a:[
+    {text:"Логик, тоо баримт, боломжит үр дагаварт",direction:"tech",signal:"Аналитик сэтгэлгээ"},
+    {text:"Зөн совин, хэрэглэгчийн мэдрэмж, санаанд",direction:"creative",signal:"Хэрэглэгчийг ойлгох"},
+    {text:"Хүмүүсийн хэрэгцээ, харилцаанд",direction:"social",signal:"Эмпати"},
+    {text:"Нотолгоо, туршилт, ажиглалтад",direction:"science",signal:"Баримтад тулгуурлах"}
+  ]},
+  {group:"АЖЛЫН ХЭВ МАЯГ",q:"Олон ажил зэрэг давхцвал юунаас эхлэх вэ?",a:[
+    {text:"Хугацаа, нөлөөг нь эрэмбэлж төлөвлөх",direction:"business",signal:"Зохион байгуулах"},
+    {text:"Хийх зүйлээ жижиг алхам болгон хуваах",direction:"tech",signal:"Системтэй сэтгэлгээ"},
+    {text:"Бусадтай ярилцаж, үүргийг тохирох",direction:"social",signal:"Хамтран ажиллах"},
+    {text:"Чухал мэдээллээ нягталж байгаад эхлэх",direction:"science",signal:"Нягт нямбай байдал"}
+  ]},
+  {group:"ҮНЭТ ЗҮЙЛ",q:"Ирээдүйн ажлаасаа хамгийн их хүсэх зүйл аль вэ?",a:[
+    {text:"Шинэ технологи бүтээж, чадвараа сорих",direction:"tech",signal:"Шинэ зүйлд тэмүүлэх"},
+    {text:"Өөрийн санаа, хэв маягийг илэрхийлэх",direction:"creative",signal:"Өөрийгөө илэрхийлэх"},
+    {text:"Хүмүүсийн амьдралд бодит тус хүргэх",direction:"social",signal:"Нийгэмд хувь нэмэр оруулах"},
+    {text:"Том асуудлын шалтгааныг олж шийдэх",direction:"engineering",signal:"Нөлөөтэй ажил хийх"}
+  ]},
+  {group:"ҮНЭТ ЗҮЙЛ",q:"Ажлын үр дүнгээс аль нь чамд хамгийн их утга учиртай вэ?",a:[
+    {text:"Хэрэглэгчдэд хэрэгтэй систем бүтээх",direction:"tech",signal:"Хэрэглээнд чиглэх"},
+    {text:"Хүмүүсийн анхаарал, мэдрэмжид хүрэх бүтээл хийх",direction:"creative",signal:"Өөрийгөө илэрхийлэх"},
+    {text:"Хэн нэгэнд сурах, өсөхөд нь туслах",direction:"social",signal:"Бусдыг дэмжих"},
+    {text:"Мэдлэг нэмэх эсвэл бодит орчныг сайжруулах",direction:"science",signal:"Судлах сонирхол"}
+  ]},
+  {group:"ҮНЭТ ЗҮЙЛ",q:"Ямар амжилт чамд хамгийн их урам өгөх вэ?",a:[
+    {text:"Хэцүү техникийн асуудлыг бие даан шийдэх",direction:"tech",signal:"Тууштай байдал"},
+    {text:"Өвөрмөц бүтээлээ бусдад хүргэх",direction:"creative",signal:"Санаачилгатай байх"},
+    {text:"Багийг нэг зорилгын төлөө амжилттай удирдах",direction:"business",signal:"Манлайлах"},
+    {text:"Нээлт, судалгаагаараа хүмүүст хэрэгтэй мэдлэг өгөх",direction:"science",signal:"Нийгэмд хувь нэмэр оруулах"}
+  ]},
+  {group:"ДАРААГИЙН АЛХАМ",q:"Мэргэжлээ судалж үзэхдээ юунаас эхлэх нь амар санагдаж байна?",a:[
+    {text:"Жижиг кодын төсөл эсвэл технологийн дугуйлан",direction:"tech",signal:"Туршиж сурах"},
+    {text:"Портфолио, зураг, бичлэг эсвэл бүтээл хийх",direction:"creative",signal:"Туршиж сурах"},
+    {text:"Сайн дурын ажил эсвэл хүмүүстэй ажиллах туршлага",direction:"social",signal:"Бодит туршлага"},
+    {text:"Шинжлэх ухааны төсөл, туршилт, олимпиад",direction:"science",signal:"Туршиж сурах"}
+  ]},
+  {group:"ДАРААГИЙН АЛХАМ",q:"Мэргэжил сонгохдоо юуг заавал харьцуулж үзэх вэ?",a:[
+    {text:"Шаардлагатай чадвар болон ажлын ирээдүй",direction:"tech",signal:"Алсын хараа"},
+    {text:"Өдөр тутмын ажил, бүтээлч эрх чөлөө",direction:"creative",signal:"Ажлын хэв маягаа мэдэх"},
+    {text:"Хүмүүстэй харилцах хэмжээ, нийгмийн нөлөө",direction:"social",signal:"Үнэт зүйлээ мэдэх"},
+    {text:"Суралцах зам, ажлын орчин, бодит шаардлага",direction:"engineering",signal:"Судалж шийдэх"}
   ]}
 ];
 
 const careers = {
-  tech:{name:"Технологи ба IT",desc:"Чи логик сэтгэлгээ, технологи, асуудал шийдэхэд сонирхолтой байж магадгүй.",jobs:["Програм хангамжийн инженер","Өгөгдлийн шинжээч","Кибер аюулгүй байдлын мэргэжилтэн"],tip:"HTML, CSS, JavaScript зэрэг хэлээр жижиг төсөл хийж эхлээрэй."},
-  creative:{name:"Бүтээлч урлаг ба дизайн",desc:"Чамд санаагаа дүрслэх, шинэ зүйл бүтээх, өөрийн өнгө төрхийг гаргах сонирхол байж магадгүй.",jobs:["График дизайнер","UI/UX дизайнер","Контент бүтээгч"],tip:"Өөрийн бүтээлийн жижиг portfolio үүсгэж, туршиж үзээрэй."},
-  social:{name:"Хүмүүнлэг ба нийгэм",desc:"Хүмүүстэй харилцах, ойлгох, бусдад туслах чиглэл чамд тохирч магадгүй.",jobs:["Сэтгэл зүйч","Багш","Нийгмийн ажилтан"],tip:"Сайн дурын ажилд оролцож, хүмүүстэй ажиллах туршлага аваарай."},
-  science:{name:"Шинжлэх ухаан ба судалгаа",desc:"Чи аливааг ажиглах, учир шалтгааныг олох, судалж мэдэх дуртай байж магадгүй.",jobs:["Биологич","Эмч","Судлаач"],tip:"Шинжлэх ухааны жижиг туршилт хийж, сонирхсон сэдвээ гүнзгий судлаарай."},
-  engineering:{name:"Инженерчлэл ба бүтээн байгуулалт",desc:"Бодит асуудлыг шийдэх, юм зохион бүтээх чиглэл чамд сонирхолтой байж магадгүй.",jobs:["Механик инженер","Архитектор","Роботын инженер"],tip:"LEGO, Arduino эсвэл 3D загварчлалын жижиг төсөл туршаарай."},
-  business:{name:"Бизнес ба менежмент",desc:"Чи санаа зохион байгуулах, багаар ажиллах, шийдвэр гаргахдаа сонирхолтой байж магадгүй.",jobs:["Бизнес менежер","Маркетер","Энтрепренер"],tip:"Жижиг бизнесийн санаа гаргаж, төсөв болон төлөвлөгөө боловсруулаарай."}
+  tech:{name:"Технологи ба IT",desc:"Дижитал орчин, логик сэтгэлгээ, асуудлыг системтэй шийдэх тал руу сонирхол илэрч байна.",jobs:["Програм хангамжийн инженер","Өгөгдлийн шинжээч","Кибер аюулгүй байдлын мэргэжилтэн"],tip:"HTML, CSS, JavaScript ашиглан жижиг төсөл хийж, өөрт таалагдаж байгаа хэсгийг ажиглаарай."},
+  creative:{name:"Бүтээлч урлаг ба дизайн",desc:"Санааг дүрслэх, бусдад ойлгомжтой болгох, өөрийн өнгө төрхөөр бүтээл хийх сонирхол ажиглагдлаа.",jobs:["График дизайнер","UI/UX дизайнер","Контент бүтээгч"],tip:"Өөрийн жижиг портфолио үүсгэж, нэг санааг зураг, бичвэр, эсвэл загвараар туршаарай."},
+  social:{name:"Хүмүүнлэг ба нийгэм",desc:"Хүмүүсийг ойлгох, дэмжих, хамтын ажиллагаанд хувь нэмэр оруулах чиглэл чамд сонирхолтой байж магадгүй.",jobs:["Сэтгэл зүйч","Багш","Нийгмийн ажилтан"],tip:"Сайн дурын ажил эсвэл үе тэнгийнхэндээ туслах үйл ажиллагаагаар бодит туршлага аваарай."},
+  science:{name:"Шинжлэх ухаан ба судалгаа",desc:"Асуулт тавих, баримт цуглуулах, учир шалтгааныг нягталж ойлгох тал руу сонирхол илэрлээ.",jobs:["Биологич","Эмч","Судлаач"],tip:"Сонирхсон сэдвээ сонгоод найдвартай эх сурвалж уншиж, жижиг судалгаа эсвэл туршилт хийгээрэй."},
+  engineering:{name:"Инженерчлэл ба бүтээн байгуулалт",desc:"Бодит асуудлыг ажиглаж, шийдэл зохиож, ажил хэрэг болгох чиглэл чамд тохирч магадгүй.",jobs:["Механик инженер","Архитектор","Роботын инженер"],tip:"Загвар, Arduino, 3D дизайн зэрэг жижиг бүтээл хийж санаагаа туршаарай."},
+  business:{name:"Бизнес ба менежмент",desc:"Хүмүүс, нөөц, зорилгыг уялдуулж санааг хэрэгжүүлэх сонирхол ажиглагдлаа.",jobs:["Бизнес менежер","Маркетер","Энтрепренер"],tip:"Сургуулийн жижиг арга хэмжээ эсвэл төсөл төлөвлөж, төсөв болон багийн зохион байгуулалтыг туршаарай."}
 };
 
 let currentQuestion = 0;
 let answers = [];
-let selectedAnswer = null;
+let selectedAnswer = -1;
 
 function startQuiz(){
-  currentQuestion=0; answers=[]; selectedAnswer=null;
+  currentQuestion=0; answers=Array(questions.length).fill(-1); selectedAnswer=-1;
   document.getElementById("quizOverlay").classList.add("show");
   document.body.style.overflow="hidden";
   renderQuestion();
@@ -75,67 +123,90 @@ function closeQuiz(){
 }
 function renderQuestion(){
   const item=questions[currentQuestion];
-  const progress=((currentQuestion)/questions.length)*100;
+  const progress=((currentQuestion+1)/questions.length)*100;
+  const answeredCount=answers.filter(answer=>answer!==-1).length;
   document.getElementById("quizContent").innerHTML=`
-    <div class="quiz-kicker">EDUMATCH · ӨӨРИЙГӨӨ ТАНИХ ТЕСТ</div>
-    <div class="quiz-progress"><span style="width:${progress}%"></span></div>
-    <div class="quiz-kicker">АСУУЛТ ${currentQuestion+1} / ${questions.length}</div>
+    <div class="quiz-topline"><span class="quiz-kicker">EDUMATCH <span>·</span> ӨӨРИЙГӨӨ ТАНИХ</span><button class="quiz-exit" onclick="closeQuiz()">Тестээс гарах <span>×</span></button></div>
+    <div class="quiz-progress" role="progressbar" aria-label="Тестийн явц" aria-valuenow="${currentQuestion+1}" aria-valuemin="1" aria-valuemax="${questions.length}"><span style="width:${progress}%"></span></div>
+    <div class="quiz-meta"><span class="quiz-section">${item.group}</span><span>${currentQuestion+1} / ${questions.length} <i>·</i> ${answeredCount} хариулсан</span></div>
     <h2>${item.q}</h2>
-    <p class="quiz-sub">Өөрт хамгийн ойр санагдаж байгаа нэг хариултыг сонгоорой.</p>
+    <p class="quiz-sub">Өөрт хамгийн ойр санагдаж буй нэг хувилбарыг сонгоорой. Зөв, буруу хариулт байхгүй.</p>
     <div class="answers">${item.a.map((answer,index)=>`
-      <button class="answer ${selectedAnswer===index?"selected":""}" onclick="chooseAnswer(${index})">${answer[0]}</button>
+      <button type="button" class="answer ${selectedAnswer===index?"selected":""}" aria-pressed="${selectedAnswer===index}" onclick="chooseAnswer(${index})"><span class="answer-marker">${String.fromCharCode(65+index)}</span><span>${answer.text}</span><span class="answer-check">✓</span></button>
     `).join("")}</div>
-    <button class="primary-btn quiz-next" onclick="nextQuestion()" ${selectedAnswer===null?"disabled":""} style="${selectedAnswer===null?"opacity:.4;cursor:not-allowed":""}">
-      ${currentQuestion===questions.length-1?"Үр дүнгээ харах":"Дараагийн асуулт"} <span>→</span>
-    </button>`;
+    <div class="quiz-controls">
+      <button type="button" class="secondary-btn quiz-back" onclick="previousQuestion()" ${currentQuestion===0?"disabled":""}>← <span>Өмнөх</span></button>
+      <span class="quiz-time">Ойролцоогоор 4–5 минут</span>
+      <button type="button" class="primary-btn quiz-next" onclick="nextQuestion()" ${selectedAnswer===-1?"disabled":""}>
+        ${currentQuestion===questions.length-1?"Үр дүн харах":"Үргэлжлүүлэх"} <span>→</span>
+      </button>
+    </div>`;
 }
 function chooseAnswer(index){
   selectedAnswer=index;
+  answers[currentQuestion]=index;
+  renderQuestion();
+}
+function previousQuestion(){
+  if(currentQuestion===0)return;
+  currentQuestion--;
+  selectedAnswer=answers[currentQuestion];
   renderQuestion();
 }
 function nextQuestion(){
-  if(selectedAnswer===null)return;
-  answers.push(questions[currentQuestion].a[selectedAnswer][1]);
+  if(selectedAnswer===-1)return;
+  if(currentQuestion===questions.length-1){showResults();return;}
   currentQuestion++;
-  selectedAnswer=null;
-  if(currentQuestion<questions.length)renderQuestion();
-  else showResults();
+  selectedAnswer=answers[currentQuestion];
+  renderQuestion();
 }
 function showResults(){
   const scores={tech:0,creative:0,social:0,science:0,engineering:0,business:0};
-  answers.forEach(key=>scores[key]++);
+  const signals={};
+  answers.forEach((answerIndex,questionIndex)=>{
+    const answer=questions[questionIndex].a[answerIndex];
+    scores[answer.direction]++;
+    signals[answer.signal]=(signals[answer.signal]||0)+1;
+  });
   const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
   const top=ranked.slice(0,3);
-  const main=careers[top[0][0]];
-  const total=answers.length;
+  const maxScore=Math.max(...top.map(([,score])=>score),1);
+  const leadingSignals=Object.entries(signals).sort((a,b)=>b[1]-a[1]).slice(0,3);
   const resultHTML=top.map(([key,score],index)=>`
-    <div class="result-card">
-      <div class="result-percent">#${index+1} · ${Math.round(score/total*100)}% ТААРЦ</div>
+    <article class="result-card ${index===0?"result-card-primary":""}">
+      <div class="result-card-heading"><span class="result-rank">${index===0?"ГОЛ ДОХИО":`БОЛОМЖ ${String(index+1).padStart(2,"0")}`}</span><span class="result-score">${score} оноо</span></div>
+      <div class="result-meter"><span style="width:${Math.round(score/maxScore*100)}%"></span></div>
       <h3>${careers[key].name}</h3>
       <p>${careers[key].desc}</p>
-      <p style="margin-top:9px;color:#d5d2e2">Боломжит мэргэжил: ${careers[key].jobs.join(" · ")}</p>
-    </div>`).join("");
+      <div class="result-detail"><b>Судалж үзэх мэргэжлүүд</b><span>${careers[key].jobs.join(" · ")}</span></div>
+      <div class="result-detail"><b>Эхний жижиг алхам</b><span>${careers[key].tip}</span></div>
+    </article>`).join("");
+  const signalsHTML=leadingSignals.map(([signal])=>`<span class="signal-chip">${signal}</span>`).join("");
   document.getElementById("quizContent").innerHTML=`
-    <div class="quiz-kicker">ТЕСТ ДУУСЛАА · YOUR RESULTS</div>
-    <h2>Чиний боломжит<br><span class="gradient-text">чиглэлүүд ✨</span></h2>
-    <p class="quiz-sub">Хариултуудад чинь үндэслэн дараах чиглэлүүдийг санал болгож байна.</p>
-    <div class="result-label">ЧАМД ИЛҮҮ ОЙР 3 ЧИГЛЭЛ</div>
+    <div class="quiz-kicker">EDUMATCH <span>·</span> ТЕСТИЙН ТОЙМ</div>
+    <div class="result-complete"><span>✓</span> ${questions.length} асуултад хариуллаа</div>
+    <h2>Чамд ойр байж болох<br><span class="gradient-text">чиглэлүүд.</span></h2>
+    <p class="quiz-sub">Энэ бол эцсийн онош биш. Хариултуудаас чинь харагдсан сонирхол, ажлын хэв маягийг цааш судлах эхлэл юм.</p>
+    <div class="result-label">ХАРИУЛТАД ДАВТАГДСАН ДОХИО</div>
+    <div class="signal-list">${signalsHTML}</div>
+    <div class="result-label result-directions-label">СУДАЛЖ ҮЗЭХ 3 ЧИГЛЭЛ <span>Оноо нь харьцангуй дохио, тохирох хувийн магадлал биш.</span></div>
     ${resultHTML}
-    <p class="result-note"><b>Сануулахад:</b> Энэ тест нь мэргэжлийг эцэслэн тогтоохгүй. Үр дүнг өөрийгөө таних эхлэл болгон ашиглаарай. Сонирхол, чадвар цаг хугацааны явцад өөрчлөгдөж болно.</p>
+    <p class="result-note"><b>Сануулахад:</b> Мэргэжлийн сонголтод сонирхлоос гадна чадвар, суралцах боломж, ажлын бодит нөхцөл нөлөөлнө. Эндээс сонирхсон 1–2 чиглэлээ сонгоод мэргэжилтэнтэй ярилцаж, бодитоор туршаарай.</p>
     <div class="result-actions">
-      <button class="primary-btn" onclick="saveResult('${top[0][0]}')">Үр дүнгээ хадгалах</button>
+      <button class="primary-btn" onclick="saveResult('${top[0][0]}')">Тоймыг хадгалах <span>↓</span></button>
       <button class="secondary-btn" onclick="startQuiz()">Дахин бөглөх ↻</button>
     </div>`;
 }
 function saveResult(key){
-  const data={direction:careers[key].name,date:new Date().toLocaleDateString("mn-MN")};
+  const directions=[...new Set(answers.map((answerIndex,index)=>questions[index].a[answerIndex].direction))];
+  const data={direction:careers[key].name,otherDirections:directions.filter(direction=>direction!==key).slice(0,2).map(direction=>careers[direction].name),date:new Date().toLocaleDateString("mn-MN")};
   localStorage.setItem("edumatchResult",JSON.stringify(data));
   const button=document.querySelector(".result-actions .primary-btn");
-  button.textContent="✓ Хадгалагдлаа";
-  button.style.background="linear-gradient(110deg,#267d68,#3aa98b)";
+  button.innerHTML="✓ Хадгалагдлаа";
 }
 function toggleMenu(){document.querySelector(".topbar nav").classList.toggle("open")}
 document.getElementById("quizOverlay").addEventListener("click",function(e){if(e.target===this)closeQuiz()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeQuiz()});
 
 
 // Нэмэлт хэсгүүд: чадварын үнэлгээ, хөтөлбөрийн хайлт
